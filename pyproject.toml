@@ -1,0 +1,32 @@
+[project]
+name = "related-work-generator-with-a-judge-llm"
+version = "0.1.0"
+description = "Scholarly paper retrieval and relevance ranking with validated BibTeX outputs"
+readme = "README.md"
+authors = [
+    { name = "Vamanpally Sai Snehal", email = "sai.snehal.vamanpally@aus.ac.in" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "langchain>=1.5.2",
+    "langchain-core>=1.9.0",
+    "langchain-mcp-adapters>=0.3.2",
+    "langchain-openai>=1.8.6",
+    "langgraph>=1.2.25",
+    "mcp<2",
+    "fastapi>=0.115.0",
+    "streamlit>=1.40.0",
+    "uvicorn[standard]>=0.30.0",
+    "python-dotenv>=1.2.4",
+    "requests>=2.34.2",
+]
+
+[dependency-groups]
+dev = ["pytest>=9.2.0"]
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+markers = ["live: needs network"]

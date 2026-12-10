@@ -1,0 +1,14 @@
+.git
+.venv
+.env
+.cache
+.tmp
+.uv-cache
+.pytest_cache
+__pycache__
+*.py[cod]
+outputs
+data
+tests
+sysytem-testing
+gold.json

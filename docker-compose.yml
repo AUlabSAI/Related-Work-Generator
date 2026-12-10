@@ -1,0 +1,44 @@
+services:
+  api:
+    image: related-work-generator:local
+    build: .
+    env_file:
+      - .env
+    environment:
+      ENVIRONMENT: production
+      API_TOKEN: ${API_TOKEN:?Set API_TOKEN in .env}
+      WRITER_MODEL: ${WRITER_MODEL:-openai:gpt-6.1-terra}
+      NOTES_MODEL: ${NOTES_MODEL:-openai:gpt-5-nano}
+      OUTPUT_ROOT: /app/outputs
+      JOB_DB_PATH: /app/data/jobs.sqlite3
+      MAX_ACTIVE_RUNS: ${MAX_ACTIVE_RUNS:-1}
+      MAX_RUNS_PER_HOUR: ${MAX_RUNS_PER_HOUR:-3}
+      RUNS_ENABLED: ${RUNS_ENABLED:-true}
+    volumes:
+      - run-data:/app/data
+      - run-outputs:/app/outputs
+    restart: unless-stopped
+    healthcheck:
+      test: [ "CMD", "/opt/venv/bin/python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')" ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    ports:
+      - "127.0.0.1:8000:8000"
+
+  ui:
+    image: related-work-generator:local
+    command: [ "/opt/venv/bin/streamlit", "run", "app.py", "--server.address=0.0.0.0", "--server.port=8501" ]
+    environment:
+      API_URL: http://api:8000
+      API_TOKEN: ${API_TOKEN:?Set API_TOKEN in .env}
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8501:8501"
+
+volumes:
+  run-data:
+  run-outputs:

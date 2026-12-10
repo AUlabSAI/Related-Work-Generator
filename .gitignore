@@ -1,0 +1,21 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+.cache/
+.tmp/
+.uv-cache/
+.pytest_cache/
+data/
+*.sqlite3
+
+# Local model credentials and configuration
+.env
+outputs/
+gold.json
